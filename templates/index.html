@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main>
+        <div class="clock" id="clock">00:00</div>
+        <div class="date" id="date"></div>
+
+        <div class="divider"></div>
+
+        <section id="people" class="people">
+            <div class="person">Laddar...</div>
+        </section>
+    </main>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            document.getElementById("clock").textContent =
+                now.toLocaleTimeString("sv-SE", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+            document.getElementById("date").textContent =
+                now.toLocaleDateString("sv-SE", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long"
+                });
+        }
+
+        async function updatePresence() {
+            try {
+                const response = await fetch("/api/status");
+                const people = await response.json();
+
+                const container = document.getElementById("people");
+                container.innerHTML = "";
+
+                people.forEach((person, index) => {
+                    const isHome = person.status.startsWith("Hemma");
+
+                    const element = document.createElement("div");
+                    element.className = "person";
+
+                    const dot = document.createElement("span");
+                    dot.className = "dot " + (isHome ? "home" : "away");
+
+                    const name = document.createElement("span");
+                    name.className = "name";
+                    name.textContent = person.name;
+
+                    const status = document.createElement("strong");
+                    status.className = isHome ? "home-text" : "away-text";
+                    status.textContent = isHome ? "Hemma" : "Borta";
+
+                    element.append(dot, name, status);
+                    container.appendChild(element);
+
+                    if (index === 0 && people.length > 1) {
+                        const heart = document.createElement("div");
+                        heart.className = "heart";
+                        heart.innerHTML = "♥";
+                        container.appendChild(heart);
+                    }
+                });
+
+            } catch (error) {
+                console.log("Kunde inte hämta närvaro:", error);
+            }
+        }
+
+        updateClock();
+        updatePresence();
+
+        setInterval(updateClock, 1000);
+        setInterval(updatePresence, 5000);
+    </script>
+</body>
+</html>

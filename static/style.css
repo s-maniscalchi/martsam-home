@@ -1,0 +1,100 @@
+* {
+    box-sizing: border-box;
+    cursor: none !important;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background: #10151c;
+    color: #f1f3f5;
+    font-family: sans-serif;
+}
+
+main {
+    width: 100%;
+    height: 100%;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.clock {
+    font-size: 88px;
+    font-weight: 300;
+    letter-spacing: -5px;
+    line-height: 1;
+}
+
+.date {
+    color: #8995a5;
+    font-size: 14px;
+    text-transform: capitalize;
+    margin-top: 8px;
+}
+
+.divider {
+    width: 80%;
+    height: 1px;
+    background: #29323e;
+    margin: 28px 0;
+}
+.people {
+    width: 65%;
+    max-width: 300px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 75px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.home {
+    background: #55db91;
+    box-shadow: 0 0 14px #55db9180;
+}
+
+.away {
+    background: #596575;
+}
+
+.name {
+    font-size: 18px;
+}
+
+.person strong {
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.home-text {
+    color: #55db91;
+}
+
+.away-text {
+    color: #8995a5;
+}
+.heart {
+    color: #e58baf;
+    font-size: 34px;
+    margin: 0 3px;
+    filter: drop-shadow(0 0 9px #e58baf70);
+}
